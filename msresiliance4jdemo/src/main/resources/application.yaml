@@ -1,0 +1,41 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: aggregator-service
+
+resilience4j:
+
+  retry:
+
+    instances:
+
+      paymentService:
+
+        max-attempts: 3
+
+        wait-duration: 1s
+
+        retry-exceptions:
+          - feign.RetryableException
+
+  circuitbreaker:
+
+    instances:
+
+      paymentService:
+
+        sliding-window-type: COUNT_BASED
+
+        sliding-window-size: 1
+
+        minimum-number-of-calls: 1
+
+        failure-rate-threshold: 1
+
+        wait-duration-in-open-state: 20s
+
+        permitted-number-of-calls-in-half-open-state: 1
+
+        automatic-transition-from-open-to-half-open-enabled: true
